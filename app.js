@@ -148,6 +148,7 @@ function articleCard(a,index) {
 }
 function render() {
  if(!catalogue)return;
+ window.dispatchEvent(new CustomEvent("journal-view-change",{detail:{view:state.view}}));
  renderJournalHeader();$("results").setAttribute("aria-busy","false");
  if(state.view==="journals"){renderJournals();return;}
  let filtered=baseArticles().filter((a)=>(!state.year||yearOf(a)===state.year)&&(!state.issue||issueKey(a)===state.issue)&&(!state.kind||a.kind===state.kind)&&matches(a.search,state.q));
@@ -162,7 +163,7 @@ function render() {
 }
 async function load() {
  try {
-  const response=await fetch("./catalog.json?v=20261130-3");if(!response.ok)throw new Error("HTTP "+response.status);catalogue=await response.json();if(catalogue.schema_version!==2)throw new Error("目录版本不匹配");
+  const response=await fetch("./catalog.json?v=20261130-4");if(!response.ok)throw new Error("HTTP "+response.status);catalogue=await response.json();if(catalogue.schema_version!==2)throw new Error("目录版本不匹配");
   for(const j of catalogue.journals)journals.set(j.id,j);for(const g of catalogue.groups)groups.set(g.id,g);
   for(const a of catalogue.articles){a.search=[a.title,a.title_zh,a.authors,a.doi,journals.get(a.journal)?.title].join(" ").toLocaleLowerCase();byId.set(a.id,a);}
   const nav=document.createDocumentFragment();

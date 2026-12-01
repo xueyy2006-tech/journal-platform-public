@@ -4,7 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="史学前沿期刊翻译平台公开浏览版。按九个研究方向浏览57种期刊，查看年份卷期目录、中英文题名译文与书评。">
 <title>史学前沿 · 期刊翻译平台</title>
-<link rel="stylesheet" href="./style.css?v=20261130-3"><script src="./app.js?v=20261130-3" defer></script>
+<link rel="stylesheet" href="./style.css?v=20261130-4"><script src="./app.js?v=20261130-4" defer></script>
+<script src="./featured-reading.js?v=20261130-4" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到内容</a>
@@ -23,6 +24,12 @@
 <main id="main">
  <header class="topbar"><span id="breadcrumb">文献发现 / 期刊目录</span><div class="language-switch" role="group" aria-label="阅读语言"><button data-language="bilingual" aria-pressed="true">中英对照</button><button data-language="en" aria-pressed="false">English</button></div></header>
  <section class="intro"><div><p class="eyebrow">SCHOLARLY CURRENT AWARENESS</p><h1 id="view-title">从一篇论文，<br>走进一个问题。</h1><p id="view-description" class="lead">追踪期刊，连接研究。按方向、年份与卷期，阅读中英文题名对照。</p></div><p id="updated">正在读取工作台快照</p></section>
+      <section id="featured-reading" class="featured-reading" role="region" aria-roledescription="轮播" aria-label="九个研究方向 · 本期选读" hidden>
+        <div class="featured-topline"><div><span class="featured-star" aria-hidden="true">✧</span><span class="featured-eyebrow">本期选读 <span lang="en">/ CURRENT READING</span></span></div><button id="featured-pause" class="featured-control" aria-label="暂停自动轮播">Ⅱ 暂停</button></div>
+        <div id="featured-slides" class="featured-slides" aria-live="off"></div>
+        <div class="featured-bottom"><div id="featured-directions" class="featured-directions" role="group" aria-label="选择轮播研究方向"></div><div class="featured-paging"><button id="featured-previous" class="featured-control featured-arrow" aria-label="上一方向">←</button><span id="featured-page" aria-live="off"></span><button id="featured-next" class="featured-control featured-arrow" aria-label="下一方向">→</button></div></div>
+        <p class="featured-update">随公开目录快照更新 <span>· 每 5 秒翻页</span></p>
+      </section>
  <section class="stats" aria-label="平台统计"><div><strong id="journal-count">—</strong><span>种期刊 · 九个研究方向</span></div><div><strong id="article-count">—</strong><span>条文章与书评</span></div><div><strong id="translation-count">—</strong><span>条题名译文</span></div></section>
  <section class="workspace" aria-label="期刊与译文浏览">
   <section id="journal-header" class="journal-header" hidden><button id="back-journals" class="text-button">← 全部期刊</button><h2 id="journal-title"></h2><p id="journal-scope"></p><p id="journal-summary"></p><a id="journal-source" target="_blank" rel="noopener noreferrer">期刊官网 ↗</a></section>
