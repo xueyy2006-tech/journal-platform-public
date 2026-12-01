@@ -109,6 +109,6 @@ async function load() {
 $("filters").addEventListener("submit", (event) => { event.preventDefault(); clearTimeout(timer); applyFilters(); });
 $("search").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(applyFilters, 200); });
 for (const id of ["journal", "year", "sort"]) $(id).addEventListener("change", () => applyFilters());
-$("reset").addEventListener("click", () => { $("filters").reset(); applyFilters(); });
+$("clear-filters").addEventListener("click", () => { $("filters").reset(); applyFilters(); });
 for (const [id, delta] of [["previous", -1], ["next", 1]]) $(id).addEventListener("click", () => { page += delta; render(); document.querySelector(".result-heading").scrollIntoView({block: "start"}); });
 load();
