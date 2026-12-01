@@ -1,31 +1,43 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="史学前沿公开期刊目录。检索历史学期刊、文章中英文题名与作者，发现研究线索并访问原文。">
-  <meta name="color-scheme" content="light">
-  <title>史学前沿 · 公开期刊目录</title>
-  <link rel="stylesheet" href="./style.css?v=20261130-2">
-  <script src="./app.js?v=20261130-2" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="史学前沿期刊翻译平台公开浏览版。按九个研究方向浏览57种期刊，查看年份卷期目录、中英文题名译文与书评。">
+<title>史学前沿 · 期刊翻译平台</title>
+<link rel="stylesheet" href="./style.css?v=20261130-3"><script src="./app.js?v=20261130-3" defer></script>
 </head>
 <body>
-  <header class="masthead"><a class="brand" href="./"><span class="mark" aria-hidden="true">史</span><span>史学前沿<small>HISTORY JOURNAL EXPLORER</small></span></a><span class="edition">开放目录 · PUBLIC CATALOGUE</span></header>
-  <main>
-    <section class="intro"><div><p class="eyebrow">循着期刊，发现历史研究</p><h1>世界史学，<br>一览前沿。</h1><p class="lead">从文章题名出发，连接期刊、学者与新的研究线索。</p></div><div class="numbers"><div><strong id="journal-count">—</strong><span>种学术期刊</span></div><div><strong id="article-count">—</strong><span>条文章与书评记录</span></div><p id="updated">正在读取目录快照</p></div></section>
-    <section class="workspace" aria-label="期刊检索">
-      <form id="filters" role="search">
-        <label class="search-label" for="search">检索目录</label><div class="searchbox"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索中英文题名、作者或 DOI" autocomplete="off"><button type="submit">搜索</button></div>
-        <div class="filter-row"><label>期刊<select id="journal"><option value="">全部期刊</option></select></label><label>年份<select id="year"><option value="">全部年份</option></select></label><label>排列<select id="sort"><option value="newest">日期从新到旧</option><option value="oldest">日期从旧到新</option><option value="title">按原文题名</option></select></label><button id="clear-filters" class="reset" type="button">重置筛选</button></div>
-      </form>
-      <div class="result-heading"><h2>期刊文献 <span id="result-count"></span></h2><span id="page-label"></span></div>
-      <p id="status" class="status" role="status" aria-live="polite">正在载入公开目录，请稍候…</p>
-      <div id="results" aria-busy="true"></div>
-      <nav class="pagination" aria-label="结果翻页"><button id="previous" type="button" disabled>← 上一页</button><span id="pages"></span><button id="next" type="button" disabled>下一页 →</button></nav>
-    </section>
-    <aside class="note"><strong>关于这份目录</strong><p>本页展示书目元数据与题名参考译文，题名译文可能含有自动翻译误差。文章类型及日期沿用来源记录，日期可能是在线发表、卷期或登记日期。请通过原文链接核对正式出版信息。目录为定期导出的静态快照，内容的访问及使用条件以原出版方为准。</p></aside>
-  </main>
-  <footer><span>史学前沿 · 让研究线索彼此相连</span><span>PUBLIC JOURNAL EXPLORER</span></footer>
-  <noscript><p class="status">请启用 JavaScript，以使用期刊筛选和文章检索。</p></noscript>
-</body>
-</html>
+<a class="skip-link" href="#main">跳到内容</a>
+<aside class="sidebar">
+ <a class="brand" href="./"><span class="mark" aria-hidden="true">史</span><span>史学前沿<small>LIFEBOOK RESEARCH</small></span></a>
+ <p class="sidebar-edition">期刊翻译平台 · 公开浏览版</p>
+ <nav class="primary-nav" aria-label="平台导航">
+  <button data-view="catalog" class="active">▤ <span>期刊目录</span></button>
+  <button data-view="journals">▦ <span>期刊分类</span></button>
+  <button data-view="translations">⇄ <span>译文浏览</span></button>
+  <button data-view="reviews">▥ <span>书评专栏</span></button>
+ </nav>
+ <h2 class="sidebar-label">研究方向</h2><nav id="group-nav" aria-label="研究方向"></nav>
+ <p class="sidebar-footer">九个阅读方向 · 57 份期刊<br>卷期目录 · 中英对照</p>
+</aside>
+<main id="main">
+ <header class="topbar"><span id="breadcrumb">文献发现 / 期刊目录</span><div class="language-switch" role="group" aria-label="阅读语言"><button data-language="bilingual" aria-pressed="true">中英对照</button><button data-language="en" aria-pressed="false">English</button></div></header>
+ <section class="intro"><div><p class="eyebrow">SCHOLARLY CURRENT AWARENESS</p><h1 id="view-title">从一篇论文，<br>走进一个问题。</h1><p id="view-description" class="lead">追踪期刊，连接研究。按方向、年份与卷期，阅读中英文题名对照。</p></div><p id="updated">正在读取工作台快照</p></section>
+ <section class="stats" aria-label="平台统计"><div><strong id="journal-count">—</strong><span>种期刊 · 九个研究方向</span></div><div><strong id="article-count">—</strong><span>条文章与书评</span></div><div><strong id="translation-count">—</strong><span>条题名译文</span></div></section>
+ <section class="workspace" aria-label="期刊与译文浏览">
+  <section id="journal-header" class="journal-header" hidden><button id="back-journals" class="text-button">← 全部期刊</button><h2 id="journal-title"></h2><p id="journal-scope"></p><p id="journal-summary"></p><a id="journal-source" target="_blank" rel="noopener noreferrer">期刊官网 ↗</a></section>
+  <form id="filters" role="search"><label class="search-label" for="search">检索期刊与文献</label><div class="searchbox"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="检索中英文题名、作者或期刊" autocomplete="off"><button type="submit">搜索</button></div>
+  <div class="filter-row"><label>期刊<select id="journal"><option value="">全部期刊</option></select></label><label>年份<select id="year"><option value="">全部年份</option></select></label><label>文献类型<select id="kind"><option value="">全部类型</option><option value="research">论文</option><option value="book_review">书评</option><option value="review_essay">书评综述</option><option value="other">其他类型</option><option value="unclassified">类型待核查</option></select></label><label>排列<select id="sort"><option value="newest">日期从新到旧</option><option value="oldest">日期从旧到新</option><option value="title">按原文题名</option></select></label><button id="clear-filters" class="reset" type="button">重置筛选</button></div>
+  </form>
+  <p id="active-group" class="active-group" hidden></p>
+  <div class="journal-layout"><nav id="issue-tree" class="issue-tree" aria-label="按年份和卷期浏览" hidden></nav><div class="result-column">
+   <div class="result-heading"><h2><span id="results-title">期刊文献</span> <span id="result-count"></span></h2><span id="page-label"></span></div>
+   <p id="status" class="status" role="status" aria-live="polite">正在载入期刊与译文目录…</p><div id="results" aria-busy="true"></div>
+   <nav id="pagination" class="pagination" aria-label="结果翻页"><button id="previous" type="button" disabled>← 上一页</button><span id="pages"></span><button id="next" type="button" disabled>下一页 →</button></nav>
+  </div></div>
+ </section>
+ <aside class="note"><strong>阅读说明</strong><p>期刊分类和年份卷期结构沿用原工作台。中英文题名对照为参考译文，可能含自动翻译误差；日期和文献类型以出版方为准。摘要与全文译文按公开发布状态提供。当前站点是工作台的静态浏览快照。</p></aside>
+</main>
+<dialog id="reader" aria-labelledby="reader-heading"><div class="reader-top"><span>TRANSLATION READER / 中英对照</span><button id="close-reader" type="button" aria-label="关闭对照阅读">关闭 ×</button></div><h2 id="reader-heading"></h2><div id="reader-content"></div></dialog>
+<noscript><p>请启用 JavaScript，以浏览期刊分类、卷期与中英对照。</p></noscript>
+</body></html>

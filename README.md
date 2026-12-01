@@ -1,17 +1,21 @@
-# 史学前沿公开期刊目录 / Public History Journal Catalogue
+# 史学前沿 · 期刊翻译平台公开浏览版
 
-通过 GitHub Pages 浏览期刊、检索中英文题名、作者、年份与 DOI，并访问出版方原文。
+沿用原工作台的九个研究方向与57种期刊，提供期刊分类、期刊内部年份和卷期目录、独立书评栏目、译文浏览与中英文题名对照。
 
-这是公开书目快照。当前包含 57 种期刊、35,122 条记录。题名参考译文可能存在自动翻译误差。日期和文章类型应以出版方正式页面为准。
+当前快照包含35,122条文献记录、34,931条题名译文和17,412条明确标记的书评或书评综述。原工作台的19,850条摘要译文保存在本地，公开版显示对应发布状态；摘要正文须经过公开发布核准后另行接入。
 
-站点直接读取 catalog.json，使用相对路径，可部署到 GitHub Pages 项目子目录。更新时，在平台工程运行 tools/journal-platform/build_public_catalog.py，通过 --database 指定数据库并通过 --output 指定独立发布目录，将生成的静态文件更新到本仓库。
+可以按期刊、年份、文献类型检索，按卷期进入目录，并用链接分享当前分类、卷期和文章对照。支持English与中英对照切换，手机布局与浏览器前进后退。
 
-The site searches a public bibliographic snapshot and links to publisher pages. It includes 57 journals and 35,122 records. Reference title translations may contain machine translation errors. Verify article information with the publisher. Serve this directory with any static web server. The platform exporter regenerates the public field allowlist from the source database.
+数据由平台工程 tools/journal-platform/build_public_catalog.py 生成，使用 --database 指定本地数据库、--output 指定独立静态目录。导出器复用工作台的文献类型判断，公开字段采用白名单。GitHub Pages直接部署根目录。
 
-## 本地预览 / Local preview
+## Local preview / 本地预览
 
 ```sh
 python -m http.server 8080
 ```
 
-打开 / Open http://localhost:8080/.
+打开 http://localhost:8080/。
+
+## English
+
+The public browsing edition retains nine research directions, 57 journals, journal-specific year/volume/issue navigation, a separate book review section and bilingual title reading. The snapshot contains 35,122 bibliographic records, 34,931 title translations and 17,412 explicitly classified book reviews and review essays. Existing local abstract translations have an explicit publication status. Long-form abstract text requires a separately approved public release. Shareable URLs preserve journal, issue, filters and reader selection. Export from the platform database using the public allowlist tool and publish the resulting static directory with GitHub Pages.
