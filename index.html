@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="史学前沿公开期刊目录。检索历史学期刊、文章中英文题名与作者，发现研究线索并访问原文。">
+  <meta name="color-scheme" content="light">
+  <title>史学前沿 · 公开期刊目录</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><a class="brand" href="./"><span class="mark" aria-hidden="true">史</span><span>史学前沿<small>HISTORY JOURNAL EXPLORER</small></span></a><span class="edition">开放目录 · PUBLIC CATALOGUE</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">循着期刊，发现历史研究</p><h1>世界史学，<br>一览前沿。</h1><p class="lead">从文章题名出发，连接期刊、学者与新的研究线索。</p></div><div class="numbers"><div><strong id="journal-count">—</strong><span>种学术期刊</span></div><div><strong id="article-count">—</strong><span>条文章与书评记录</span></div><p id="updated">正在读取目录快照</p></div></section>
+    <section class="workspace" aria-label="期刊检索">
+      <form id="filters" role="search">
+        <label class="search-label" for="search">检索目录</label><div class="searchbox"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索中英文题名、作者或 DOI" autocomplete="off"><button type="submit">搜索</button></div>
+        <div class="filter-row"><label>期刊<select id="journal"><option value="">全部期刊</option></select></label><label>年份<select id="year"><option value="">全部年份</option></select></label><label>排列<select id="sort"><option value="newest">日期从新到旧</option><option value="oldest">日期从旧到新</option><option value="title">按原文题名</option></select></label><button id="reset" class="reset" type="button">重置筛选</button></div>
+      </form>
+      <div class="result-heading"><h2>期刊文献 <span id="result-count"></span></h2><span id="page-label"></span></div>
+      <p id="status" class="status" role="status" aria-live="polite">正在载入公开目录，请稍候…</p>
+      <div id="results" aria-busy="true"></div>
+      <nav class="pagination" aria-label="结果翻页"><button id="previous" type="button" disabled>← 上一页</button><span id="pages"></span><button id="next" type="button" disabled>下一页 →</button></nav>
+    </section>
+    <aside class="note"><strong>关于这份目录</strong><p>本页展示书目元数据与题名参考译文，题名译文可能含有自动翻译误差。文章类型及日期沿用来源记录，日期可能是在线发表、卷期或登记日期。请通过原文链接核对正式出版信息。目录为定期导出的静态快照，内容的访问及使用条件以原出版方为准。</p></aside>
+  </main>
+  <footer><span>史学前沿 · 让研究线索彼此相连</span><span>PUBLIC JOURNAL EXPLORER</span></footer>
+  <noscript><p class="status">请启用 JavaScript，以使用期刊筛选和文章检索。</p></noscript>
+</body>
+</html>
